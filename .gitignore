@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+*.sqlite3
+Medical_Ledger/
+Smart-Medical-Device-Tracking-System-/
+static/images/patient_icon.png

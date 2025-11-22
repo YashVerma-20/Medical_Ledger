@@ -1,0 +1,178 @@
+<!-- 🤖 Floating Chatbot Button -->
+<button class="chatbot-btn" id="chatToggle">
+  <img src="https://img.icons8.com/fluency/48/chatbot.png" alt="Chatbot" />
+</button>
+
+<!-- 💬 Chatbot Popup -->
+<div class="chatbot-popup" id="chatPopup">
+  <div class="chat-header">
+    <h4>AI Assistant</h4>
+    <button id="closeChat">✖</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="bot-msg">👋 Hello! How can I help you today?</div>
+  </div>
+  <div class="chat-footer">
+    <input type="text" id="userInput" placeholder="Type your message..." />
+    <button id="sendMsg">➤</button>
+  </div>
+</div>
+
+<script>
+/* ===========================
+   🌈 THEME SWITCHER LOGIC
+   =========================== */
+const themeSelector = document.getElementById("themeSelector");
+const savedTheme = localStorage.getItem("selectedTheme") || "theme-light";
+document.body.classList.add(savedTheme);
+
+if (themeSelector) themeSelector.value = savedTheme;
+
+// Apply chatbot colors on page load
+applyChatbotTheme(savedTheme);
+
+if (themeSelector) {
+  themeSelector.addEventListener("change", () => {
+    const selected = themeSelector.value;
+
+    // ✅ Preserve existing body classes like signup-page, login-page, etc.
+    const preservedClasses = Array.from(document.body.classList).filter(
+      cls => !cls.startsWith("theme-")
+    );
+
+    // Remove previous theme-* classes only
+    document.body.classList.forEach(cls => {
+      if (cls.startsWith("theme-")) document.body.classList.remove(cls);
+    });
+
+    // Reapply preserved page-specific classes + new theme
+    preservedClasses.forEach(cls => document.body.classList.add(cls));
+    document.body.classList.add(selected);
+
+    // Save and apply the new theme colors
+    localStorage.setItem("selectedTheme", selected);
+    applyChatbotTheme(selected);
+  });
+}
+
+/* ===========================
+   🤖 CHATBOT LOGIC
+   =========================== */
+const chatToggle = document.getElementById('chatToggle');
+const chatPopup = document.getElementById('chatPopup');
+const closeChat = document.getElementById('closeChat');
+const sendMsg = document.getElementById('sendMsg');
+const userInput = document.getElementById('userInput');
+const chatBody = document.getElementById('chatBody');
+
+chatToggle.addEventListener('click', () => {
+  chatPopup.style.display = chatPopup.style.display === 'flex' ? 'none' : 'flex';
+});
+closeChat.addEventListener('click', () => {
+  chatPopup.style.display = 'none';
+});
+
+sendMsg.addEventListener('click', sendMessage);
+userInput.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') sendMessage();
+});
+
+function sendMessage() {
+  const text = userInput.value.trim();
+  if (!text) return;
+
+  const userMsg = document.createElement('div');
+  userMsg.className = 'user-msg';
+  userMsg.textContent = text;
+  chatBody.appendChild(userMsg);
+
+  userInput.value = '';
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  const botMsg = document.createElement('div');
+  botMsg.className = 'bot-msg';
+  botMsg.textContent = "🤖 Thinking...";
+  chatBody.appendChild(botMsg);
+  chatBody.scrollTop = chatBody.scrollHeight;
+
+  fetch('/chatbot', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message: text })
+  })
+  .then(res => res.json())
+  .then(data => {
+    botMsg.textContent = data.reply;
+    chatBody.scrollTop = chatBody.scrollHeight;
+  })
+  .catch(() => {
+    botMsg.textContent = "⚠️ Sorry, I couldn’t process that.";
+  });
+}
+
+/* ===========================
+   🎨 CHATBOT THEME ADAPTER
+   =========================== */
+function applyChatbotTheme(theme) {
+  const header = document.querySelector(".chat-header");
+  const footerBtn = document.querySelector(".chat-footer button");
+  const userMsgs = document.querySelectorAll(".user-msg");
+  const popup = document.querySelector(".chatbot-popup");
+
+  let headerColor, footerColor, bgColor, textColor;
+
+  switch (theme) {
+    case "theme-dark":
+      headerColor = "#222";
+      footerColor = "#333";
+      bgColor = "#111";
+      textColor = "#fff";
+      break;
+    case "theme-ocean":
+      headerColor = "#00bfa6";
+      footerColor = "#0097a7";
+      bgColor = "#e0f7fa";
+      textColor = "#004d40";
+      break;
+    case "theme-sunset":
+      headerColor = "#ff7675";
+      footerColor = "#e17055";
+      bgColor = "#fff3e0";
+      textColor = "#4e342e";
+      break;
+    case "theme-forest":
+      headerColor = "#00b894";
+      footerColor = "#26de81";
+      bgColor = "#e8f5e9";
+      textColor = "#1b5e20";
+      break;
+    case "theme-neon":
+      headerColor = "#6c5ce7";
+      footerColor = "#b388ff";
+      bgColor = "#f3e5f5";
+      textColor = "#2e003e";
+      break;
+    default: // Light theme
+      headerColor = "#4e89ff";
+      footerColor = "#5f93ff";
+      bgColor = "#ffffff";
+      textColor = "#000";
+  }
+
+  header.style.background = headerColor;
+  footerBtn.style.background = footerColor;
+  popup.style.background = bgColor;
+  popup.style.color = textColor;
+  document.querySelectorAll('.bot-msg').forEach(msg => msg.style.background = "#f1f1f1");
+  userMsgs.forEach(msg => msg.style.background = headerColor);
+}
+
+/* ===========================
+   ✨ FADE-IN ANIMATION
+   =========================== */
+document.body.style.opacity = 0;
+window.addEventListener("load", () => {
+  document.body.style.transition = "opacity 0.6s ease";
+  document.body.style.opacity = 1;
+});
+</script>

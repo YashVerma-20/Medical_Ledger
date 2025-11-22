@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Medical Device Tracker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+
+    <!-- LEFT SIDE -->
+    <div class="nav-left">
+        <a href="{{ url_for('about') }}" class="nav-link">About Us</a>
+    </div>
+
+    <!-- CENTER -->
+    <div class="nav-center">
+        <h2 class="nav-title">🩺 Smart Medical Device Tracker</h2>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="nav-right">
+        {% if current_user.is_authenticated %}
+            <span class="welcome-text">Welcome, {{ current_user.username }}!</span>
+            <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}" class="nav-link">Login</a>
+            <a href="{{ url_for('signup') }}" class="nav-link">Sign Up</a>
+        {% endif %}
+
+        <select id="themeSelector" class="theme-selector">
+            <option value="theme-light">☀️ Light</option>
+            <option value="theme-dark">🌙 Dark</option>
+            <option value="theme-ocean">🌊 Ocean</option>
+            <option value="theme-sunset">🌅 Sunset</option>
+            <option value="theme-forest">🌿 Forest</option>
+            <option value="theme-neon">💜 Neon</option>
+        </select>
+    </div>
+
+</nav>
+
+
+
+  <!-- 🩺 Hero Section -->
+  <div class="hero">
+    <h1>Welcome to the Smart Medical Device Tracker</h1>
+    <p>Choose your role to continue</p>
+  </div>
+
+  <!-- 👥 Role Selection Grid -->
+  <div class="role-grid single-row">
+    <div class="role-card" onclick="redirectUser('admin')">
+      <img src="https://img.icons8.com/fluency/96/admin-settings-male.png" alt="Admin">
+      <h3>Administrator</h3>
+      <p>Manage and monitor registered devices</p>
+    </div>
+
+    <div class="role-card" onclick="redirectUser('manufacturer')">
+      <img src="https://img.icons8.com/fluency/96/factory.png" alt="Manufacturer">
+      <h3>Manufacturer</h3>
+      <p>Register and track production batches</p>
+    </div>
+
+    <div class="role-card" onclick="redirectUser('doctor')">
+      <img src="https://img.icons8.com/fluency/96/stethoscope.png" alt="Doctor">
+      <h3>Doctor</h3>
+      <p>Verify device authenticity and details</p>
+    </div>
+
+    <div class="role-card" onclick="redirectUser('patient')">
+      <img src="https://img.icons8.com/fluency/96/health-graph.png" alt="Patient">
+      <h3>Patient</h3>
+      <p>View and track your implanted devices</p>
+    </div>
+  </div>
+
+  <!-- 🤖 Chatbot Button -->
+  <button id="chatbotBtn" class="chatbot-btn">
+    <img src="{{ url_for('static', filename='images/chatbot_icon.png') }}" alt="Chatbot">
+  </button>
+
+  <!-- 💬 Chatbot Popup -->
+  <div id="chatbotPopup" class="chatbot-popup">
+    <div class="chat-header">
+      AI Assistant 🤖
+      <button id="closeChatbot">&times;</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="bot-msg">👋 Hello! How can I help you today?</div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" id="userInput" placeholder="Type your message..." />
+      <button id="sendBtn">➤</button>
+    </div>
+  </div>
+
+  <!-- 🧠 Role Redirect Logic -->
+  <script>
+    function redirectUser(role) {
+      {% if current_user.is_authenticated %}
+        const userRole = "{{ current_user.role }}";
+        if (userRole === role) {
+          window.location.href = "/" + role;
+        } else {
+          alert("⚠️ You are logged in as {{ current_user.role }}. Please logout first to switch roles.");
+        }
+      {% else %}
+        window.location.href = "/login?next=" + role;
+      {% endif %}
+    }
+  </script>
+
+  <!-- 🎨 Theme Script -->
+  {% include 'theme_script.html' %}
+
+  <!-- 🤖 Chatbot Script -->
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patient Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- 🧭 Navbar -->
+  <nav class="navbar">
+    <div class="nav-left">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/verify" class="nav-link">Verify</a>
+    </div>
+
+    <div class="nav-center">
+        <h1 class="nav-title">🙎🏻‍♂️ Patient Dashboard</h1>
+    </div>
+
+    <div class="nav-right">
+        <select id="themeSelector" class="theme-selector">
+            <option value="theme-light">☀️ Light</option>
+            <option value="theme-dark">🌙 Dark</option>
+            <option value="theme-ocean">🌊 Ocean</option>
+            <option value="theme-sunset">🌅 Sunset</option>
+            <option value="theme-forest">🌿 Forest</option>
+            <option value="theme-neon">💜 Neon</option>
+        </select>
+    </div>
+</nav>
+
+  <div class="hero">
+    <img src="https://img.icons8.com/fluency/96/patient-care.png" alt="Patient">
+
+    <h1>Your Medical Devices</h1>
+    <p>Track the status, authenticity, and manufacturer details of your registered devices</p>
+  </div>
+
+  <div class="role-grid">
+    {% for device in devices if device.owner and device.owner|lower == 'you' %}
+    <div class="role-card">
+      
+      <h3>{{ device.device_name }}</h3>
+      <p><strong>Serial:</strong> {{ device.serial_number }}</p>
+      <p><strong>Manufacturer:</strong> {{ device.manufacturer }}</p>
+      <p><strong>Status:</strong> {{ device.status }}</p>
+      <a href="/verify?serial={{ device.serial_number }}">🔍 Verify</a>
+    </div>
+    {% else %}
+    <p>No personal devices found. Use <a href="/verify">Verify</a> to check new ones.</p>
+    {% endfor %}
+  </div>
+
+  <!-- 🤖 Chatbot Button -->
+<button id="chatbotBtn" class="chatbot-btn">
+  <img src="{{ url_for('static', filename='images/chatbot_icon.png') }}" alt="Chatbot" />
+</button>
+
+<!-- 💬 Chatbot Popup -->
+<div id="chatbotPopup" class="chatbot-popup">
+  <div class="chat-header">
+    MEDiBot 🤖
+    <button id="closeChatbot">&times;</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="bot-msg">Hi! I’m MEDiBot. How can I assist you today?</div>
+  </div>
+  <div class="chat-footer">
+    <input type="text" id="userInput" placeholder="Type your message..." />
+    <button id="sendBtn">➤</button>
+  </div>
+</div>
+
+  {% include 'theme_script.html' %}
+  <script type="module" src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>404 - Page Not Found</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="hero">
+    <img src="https://img.icons8.com/fluency/96/error.png" alt="404">
+    <h1>Oops! Page Not Found</h1>
+    <p>The page or file you’re looking for doesn’t exist.</p>
+    <a href="/" class="btn">🏠 Go Back Home</a>
+  </div>
+
+  {% include 'theme_script.html' %}
+  <script type="module" src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+  
+</body>
+</html>

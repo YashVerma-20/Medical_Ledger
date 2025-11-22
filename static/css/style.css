@@ -1,0 +1,657 @@
+/* =========================================================
+  🌈 GLOBAL STYLES + THEME SYSTEM
+  ========================================================= */
+:root {
+  --bg-color: #f9fafc;
+  --text-color: #222;
+  --card-bg: #fff;
+  --accent-color: #007bff;
+  --shadow: rgba(0, 0, 0, 0.1);
+
+  /* 💬 Chatbot Defaults */
+  --chat-header-bg: var(--accent-color);
+  --chat-user-bg: var(--accent-color);
+  --chat-bot-bg: #f1f1f1;
+  --chat-bot-text: var(--text-color);
+  --chat-user-text: #fff;
+}
+
+/* 🧩 Universal Layout */
+body {
+  font-family: "Inter", "Poppins", sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: all 0.4s ease;
+  min-height: 100vh;
+}
+
+/* --- FIXED PREMIUM NAVBAR LAYOUT --- */
+.navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 1rem 2rem;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 2px 10px var(--shadow);
+}
+
+.nav-center {
+  justify-self: center;
+  text-align: center;
+}
+
+.nav-right {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+
+/* ---------------------------------------------------------
+  🩺 HERO SECTION
+  --------------------------------------------------------- */
+.hero {
+  text-align: center;
+  margin-bottom: rem;
+  animation: fadeIn 1s ease-in-out;
+}
+
+.hero .site-logo {
+  width: 96px;
+  height: 96px;
+  margin-bottom: 1rem;
+  border-radius: 20%;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.15));
+}
+
+.hero .site-logo:hover {
+  transform: scale(1.05);
+}
+
+.hero h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.hero p {
+  color: #666;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* ---------------------------------------------------------
+  🧠 ROLE GRID
+  --------------------------------------------------------- */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  width: 90%;
+  max-width: 900px;
+  margin: 0 auto;
+  animation: slideUp 0.8s ease-in-out;
+}
+
+.role-card {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 2rem 1rem;
+  text-align: center;
+  box-shadow: 0 3px 8px var(--shadow);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.role-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px var(--shadow);
+}
+
+.role-card img {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1rem;
+}
+
+.role-card h3 {
+  font-size: 1.2rem;
+  color: var(--text-color);
+}
+
+.role-card p {
+  color: #666;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+/* ---------------------------------------------------------
+  🪄 ANIMATIONS
+  --------------------------------------------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+  🌓 THEME PALETTES
+  ========================================================= */
+.theme-light {
+  --bg-color: #f9fafc;
+  --text-color: #222;
+  --card-bg: #ffffff;
+  --accent-color: #007bff;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --chat-header-bg: #007bff;
+  --chat-user-bg: #007bff;
+  --chat-bot-bg: #f1f1f1;
+  --chat-bot-text: #222;
+}
+
+.theme-dark {
+  --bg-color: #0f172a;
+  --text-color: #f3f4f6;
+  --card-bg: #1e293b;
+  --accent-color: #38bdf8;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --chat-header-bg: #1e40af;
+  --chat-user-bg: #2563eb;
+  --chat-bot-bg: #27314a;
+  --chat-bot-text: #e2e8f0;
+}
+
+.theme-ocean {
+  --bg-color: #e0f7fa;
+  --text-color: #004d40;
+  --card-bg: #ffffff;
+  --accent-color: #00796b;
+  --shadow: rgba(0, 96, 100, 0.2);
+  --chat-header-bg: #009688;
+  --chat-user-bg: #00796b;
+  --chat-bot-bg: #c8f7f4;
+  --chat-bot-text: #004d40;
+}
+
+.theme-sunset {
+  --bg-color: #fff3e0;
+  --text-color: #4e342e;
+  --card-bg: #ffffff;
+  --accent-color: #ff7043;
+  --shadow: rgba(255, 112, 67, 0.2);
+  --chat-header-bg: #ff7043;
+  --chat-user-bg: #ff8a65;
+  --chat-bot-bg: #ffe0b2;
+  --chat-bot-text: #4e342e;
+}
+
+.theme-forest {
+  --bg-color: #e8f5e9;
+  --text-color: #1b5e20;
+  --card-bg: #ffffff;
+  --accent-color: #388e3c;
+  --shadow: rgba(56, 142, 60, 0.2);
+  --chat-header-bg: #2e7d32;
+  --chat-user-bg: #43a047;
+  --chat-bot-bg: #c8e6c9;
+  --chat-bot-text: #1b5e20;
+}
+
+.theme-neon {
+  --bg-color: #0f0f1a;
+  --text-color: #e0e0e0;
+  --card-bg: #181829;
+  --accent-color: #8b5cf6;
+  --shadow: rgba(139, 92, 246, 0.3);
+  --chat-header-bg: #6c5ce7;
+  --chat-user-bg: #8b5cf6;
+  --chat-bot-bg: #2a2443;
+  --chat-bot-text: #e0e0ff;
+}
+
+/* ---------------------------------------------------------
+  🤖 CHATBOT
+  --------------------------------------------------------- */
+.chatbot-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--accent-color);
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow);
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.chatbot-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px var(--accent-color);
+}
+
+.chatbot-btn img {
+  width: 35px;
+  height: 35px;
+  pointer-events: none;
+}
+
+.chatbot-popup {
+  display: none;
+  flex-direction: column;
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 320px;
+  height: 420px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px var(--shadow);
+  z-index: 999;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+}
+
+.chat-header {
+  background: var(--chat-header-bg);
+  color: #fff;
+  padding: 10px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.chat-header button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.chat-body {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--bg-color);
+}
+
+.chat-footer {
+  display: flex;
+  border-top: 1px solid #ddd;
+}
+
+.chat-footer input {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  outline: none;
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+.chat-footer button {
+  background: var(--accent-color);
+  border: none;
+  color: white;
+  padding: 0 15px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.user-msg {
+  align-self: flex-end;
+  background: var(--chat-user-bg);
+  color: var(--chat-user-text);
+  padding: 8px 12px;
+  border-radius: 16px 16px 0 16px;
+  max-width: 75%;
+}
+
+.bot-msg {
+  align-self: flex-start;
+  background: var(--chat-bot-bg);
+  color: var(--chat-bot-text);
+  padding: 8px 12px;
+  border-radius: 16px 16px 16px 0;
+  max-width: 75%;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+/* ---------------------------------------------------------
+  Responsive Layout
+  --------------------------------------------------------- */
+.single-row {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  justify-items: center;
+}
+
+@media (max-width: 900px) {
+  nav { flex-direction: column; gap: 1rem; }
+  .single-row { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .single-row { grid-template-columns: 1fr; }
+  nav { padding: 1rem; }
+  nav div { flex-direction: column; gap: 0.5rem; width: 100%; }
+}
+
+/* ===============================
+   LOGIN + SIGNUP fixes (untouched)
+=============================== */
+
+body.login-page .role-grid.single-row {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  min-height: auto !important;
+  margin-top: 1rem !important;
+}
+
+body.login-page .role-card {
+  margin: 0 auto !important;
+  float: none !important;
+  position: relative;
+  top: -30px !important;
+  transform: none;
+}
+
+body.signup-page .role-grid.single-row {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-height: 80vh !important;
+}
+
+body.signup-page .role-card {
+  margin: 0 auto !important;
+  top: 0;
+}
+
+@media (max-width: 992px) {
+  body.login-page .role-card,
+  body.signup-page .role-card {
+    top: 0 !important;
+  }
+}
+
+.verified-card {
+  border-left: 6px solid #2ecc71;
+  background: #e9f9ef;
+}
+
+.error-card {
+  border-left: 6px solid #e74c3c;
+  background: #fdecea;
+}
+
+/* =========================================================
+  DEVICE CONFIRMATION PAGE (untouched)
+========================================================= */
+
+.confirmation-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  box-shadow: 0 4px 16px var(--shadow);
+  padding: 2rem 2.5rem;
+  text-align: center;
+  width: 90%;
+  max-width: 600px;
+  margin: 3rem auto;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.confirmation-card h1 {
+  color: var(--accent-color);
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.confirmation-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+  color: var(--text-color);
+}
+
+.confirmation-card p {
+  color: #555;
+  margin: 0.3rem 0;
+}
+
+.qr-image {
+  display: block;
+  margin: 1.5rem auto;
+  border: 3px solid #ddd;
+  border-radius: 12px;
+  padding: 10px;
+  background: #fff;
+  box-shadow: 0 2px 8px var(--shadow);
+  width: 200px;
+}
+
+.button-group {
+  margin-top: 1rem;
+}
+
+.button-group .btn {
+  background: var(--accent-color);
+  color: #fff;
+  padding: 0.6rem 1.3rem;
+  border-radius: 8px;
+  text-decoration: none;
+  margin: 0.5rem;
+  display: inline-block;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.button-group .btn:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+  .confirmation-card { padding: 1.5rem; }
+  .qr-image { width: 150px; }
+}
+
+
+/* =========================================================
+   🌟 FIX VISIBILITY IN DARK + NEON THEMES
+   (Added By ChatGPT)
+========================================================= */
+
+/* ----------- SUCCESS / VERIFIED ----------- */
+.alert-success,
+.verified-card {
+    background: rgba(0, 255, 160, 0.12) !important;
+    color: var(--text-color) !important;
+    border: 1px solid var(--accent-color) !important;
+}
+
+/* ----------- ERROR / WARNING ----------- */
+.alert-warning,
+.alert-danger,
+.error-card {
+    background: rgba(255, 80, 80, 0.12) !important;
+    color: var(--text-color) !important;
+    border: 1px solid #ff4f4f !important;
+}
+
+/* ----------- OVERRIDES for DARK + NEON ----------- */
+body.theme-dark .verified-card,
+body.theme-neon .verified-card,
+body.theme-dark .alert-success,
+body.theme-neon .alert-success {
+    background: rgba(0, 255, 160, 0.15) !important;
+    color: #eafff5 !important;
+    border-color: #00ffb3 !important;
+}
+
+body.theme-dark .error-card,
+body.theme-neon .error-card,
+body.theme-dark .alert-danger,
+body.theme-neon .alert-danger {
+    background: rgba(255, 60, 60, 0.15) !important;
+    color: #ffd6d6 !important;
+    border-color: #ff6565 !important;
+}
+
+/* =========================================================
+   🤖 CHATBOT VISIBILITY FIX
+========================================================= */
+
+body.theme-dark .bot-msg,
+body.theme-neon .bot-msg {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f8f8ff !important;
+}
+
+body.theme-dark .user-msg,
+body.theme-neon .user-msg {
+    background: var(--accent-color) !important;
+    color: #ffffff !important;
+}
+
+body.theme-dark .chat-footer input,
+body.theme-neon .chat-footer input {
+    background: #1f1f2e !important;
+    color: #ffffff !important;
+    border: 1px solid #3e3e5c !important;
+}
+.ai-message, .user-message {
+    white-space: pre-line;
+}
+
+/* ================================
+   ABOUT PAGE — MODERN UI
+================================ */
+
+.about-hero {
+  text-align: center;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  animation: fadeIn 1s ease;
+}
+
+.about-hero h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent-color);
+}
+
+.about-hero p {
+  color: var(--text-color);
+  opacity: 0.8;
+}
+
+.about-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 2rem auto 3rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  padding: 1.8rem;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+}
+
+.glass-card h3 {
+  margin-bottom: 1rem;
+  color: var(--accent-color);
+}
+
+/* Bullet List */
+.about-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.about-list li {
+  margin: 0.4rem 0;
+  color: var(--text-color);
+}
+
+/* Animations */
+.fade-in {
+  opacity: 0;
+  animation: fadeInUp 0.8s forwards ease;
+}
+
+.delay-1 { animation-delay: .2s; }
+.delay-2 { animation-delay: .4s; }
+
+@keyframes fadeInUp {
+  0% { opacity:0; transform: translateY(20px); }
+  100% { opacity:1; transform: translateY(0); }
+}
+
+/* Center navbar text safely using CSS Grid */
+.nav-center {
+  justify-self: center;
+  text-align: center;
+}
+
+
+/* Fix spacing below navbar on home page */
+body.home-page .hero {
+    margin-top: 3rem !important;
+}
+
+.nav-right {
+  justify-self: end;
+}
+
+/* Ensure chatbot stays above all other UI elements */
+#chatbotPopup {
+    position: fixed !important;
+    z-index: 999999 !important;
+}
+
+#chatbotBtn {
+    position: fixed !important;
+    z-index: 999999 !important;
+}
+
+.chat-footer {
+    position: relative;
+    z-index: 999999 !important;
+}
+
+#sendBtn, #userInput {
+    position: relative;
+    z-index: 999999 !important;
+}

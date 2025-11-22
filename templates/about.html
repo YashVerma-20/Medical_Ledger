@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About Us • Smart Medical Device Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Icons + Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <!-- LEFT -->
+    <div class="nav-left">
+        <a href="{{ url_for('home') }}" class="nav-link">Home</a>
+    </div>
+
+    <!-- CENTER -->
+    <div class="nav-center">
+        <h2 class="nav-title">🩺 Smart Medical Device Tracker</h2>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="nav-right">
+        {% if current_user.is_authenticated %}
+            <span class="welcome-text">Welcome, {{ current_user.username }}!</span>
+            <a href="{{ url_for('logout') }}" class="nav-link">Logout</a>
+        {% endif %}
+
+        <select id="themeSelector" class="theme-selector">
+            <option value="theme-light">☀️ Light</option>
+            <option value="theme-dark">🌙 Dark</option>
+            <option value="theme-ocean">🌊 Ocean</option>
+            <option value="theme-sunset">🌅 Sunset</option>
+            <option value="theme-forest">🌿 Forest</option>
+            <option value="theme-neon">💜 Neon</option>
+        </select>
+    </div>
+
+</nav>
+<!-- HERO SECTION -->
+<section class="about-hero">
+    <h1>About Smart Medical Device Tracker</h1>
+    <p>A secure, blockchain-powered ecosystem ensuring authenticity, traceability & patient safety.</p>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="about-container">
+
+    <!-- Mission -->
+    <div class="glass-card fade-in">
+        <h3><i class="fa-solid fa-lightbulb"></i> Our Mission</h3>
+        <p>
+            Our mission is to redefine how medical devices are authenticated, verified, and monitored across their lifecycle.
+            In a world where counterfeit equipment and inaccurate records can threaten patient safety, we aim to make
+            device verification instant, trustworthy, and globally accessible.
+        </p>
+        <p>
+            Using the power of blockchain, every device receives a tamper-proof digital identity — enabling doctors, manufacturers,
+            hospitals, and patients to verify authenticity with a single scan. Our platform ensures transparency, prevents fraud,
+            empowers patients, and enhances regulatory compliance.
+        </p>
+    </div>
+
+    <!-- Who Is It For -->
+    <div class="glass-card fade-in delay-1">
+        <h3><i class="fa-solid fa-users"></i> Who Is It For?</h3>
+
+        <ul class="about-list">
+            <li><strong>Manufacturers:</strong> Register production batches securely.</li>
+            <li><strong>Doctors:</strong> Verify implants & device authenticity.</li>
+            <li><strong>Patients:</strong> Access personal device history anytime.</li>
+            <li><strong>Admins:</strong> Maintain overall system transparency.</li>
+        </ul>
+    </div>
+
+    <!-- Features -->
+    <div class="glass-card fade-in delay-2">
+        <h3><i class="fa-solid fa-rocket"></i> Key Features</h3>
+
+        <ul class="about-list">
+            <li>✔ Blockchain-secured device registry</li>
+            <li>✔ QR-based instant verification</li>
+            <li>✔ AI assistant for device help</li>
+            <li>✔ Multi-role access system</li>
+            <li>✔ Beautiful UI with theme switching</li>
+        </ul>
+    </div>
+</div>
+
+  <!-- 🤖 Chatbot Button -->
+  <button id="chatbotBtn" class="chatbot-btn">
+    <img src="{{ url_for('static', filename='images/chatbot_icon.png') }}" alt="Chatbot">
+  </button>
+
+  <!-- 💬 Chatbot Popup -->
+  <div id="chatbotPopup" class="chatbot-popup">
+    <div class="chat-header">
+      AI Assistant 🤖
+      <button id="closeChatbot">&times;</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="bot-msg">👋 Hello! How can I help you today?</div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" id="userInput" placeholder="Type your message..." />
+      <button id="sendBtn">➤</button>
+    </div>
+  </div>
+
+    <!-- 🎨 Theme Script -->
+  {% include 'theme_script.html' %}
+
+  <!-- 🤖 Chatbot Script -->
+  <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+  </div>
+  </html>

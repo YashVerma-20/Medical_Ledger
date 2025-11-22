@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manufacturer Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav>
+    <h2>🏭 Manufacturer Dashboard</h2>
+    <div>
+      <a href="/">Home</a>
+      <a href="/register">Register Device</a>
+      <a href="/verify">Verify Device</a>
+    </div>
+  </nav>
+  
+
+  <div class="hero">
+    
+    <h1>Device Management</h1>
+    <p>Register new medical devices and view production details</p>
+  </div>
+
+  <div class="role-grid">
+    {% for device in devices %}
+    <div class="role-card">
+      <h3>{{ device.device_name }}</h3>
+      <p><strong>Serial:</strong> {{ device.serial_number }}</p>
+      <p><strong>Manufacturer:</strong> {{ device.manufacturer }}</p>
+      <p><strong>Status:</strong> {{ device.status }}</p>
+    </div>
+    {% else %}
+    <p>No devices registered yet. Click <a href="/register">here</a> to add one.</p>
+    {% endfor %}
+  </div>
+
+  {% include 'theme_script.html' %}
+  <script type="module" src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+</html>

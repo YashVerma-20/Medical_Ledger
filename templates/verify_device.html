@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify Device</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <!-- 🧭 Navbar -->
+  
+  <nav class="navbar">
+    <div class="nav-left">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/verify" class="nav-link">Register</a>
+    </div>
+
+    <div class="nav-center">
+        <h1 class="nav-title">Verify Device</h1>
+    </div>
+
+    <div class="nav-right">
+        <select id="themeSelector" class="theme-selector">
+            <option value="theme-light">☀️ Light</option>
+            <option value="theme-dark">🌙 Dark</option>
+            <option value="theme-ocean">🌊 Ocean</option>
+            <option value="theme-sunset">🌅 Sunset</option>
+            <option value="theme-forest">🌿 Forest</option>
+            <option value="theme-neon">💜 Neon</option>
+        </select>
+    </div>
+</nav>
+
+  <!-- 🔎 Verification Form -->
+  <div class="card">
+    <form method="POST">
+      <label>Enter Serial Number:</label>
+      <input type="text" name="serial" required placeholder="e.g., MDX12345">
+      <button type="submit">Verify</button>
+    </form>
+  </div>
+
+  <!-- 📦 Blockchain Verification Info -->
+  {% if blockchain_data %}
+  <div class="card verified-card">
+    <h3>✅ Device Verified on Blockchain</h3>
+    <p><b>Device Name:</b> {{ blockchain_data[0] }}</p>
+    <p><b>Serial Number:</b> {{ blockchain_data[1] }}</p>
+    <p><b>Manufacturer:</b> {{ blockchain_data[2] }}</p>
+    <p><b>Owner:</b> {{ blockchain_data[3] }}</p>
+    <p><b>Manufacture Date:</b> {{ blockchain_data[4] }}</p>
+  </div>
+  {% elif device_not_found %}
+  <div class="card error-card">
+    <h3>⚠️ Device Not Found on Blockchain</h3>
+    <p>The entered serial number doesn’t exist in the blockchain ledger.</p>
+  </div>
+  {% endif %}
+
+  <!-- 💬 Chatbot Button -->
+  <button id="chatbotBtn" class="chatbot-btn">
+    <img src="{{ url_for('static', filename='images/chatbot_icon.png') }}" alt="Chatbot" />
+  </button>
+
+  <!-- 💬 Chatbot Popup -->
+  <div id="chatbotPopup" class="chatbot-popup">
+    <div class="chat-header">
+      MEDiBot 🤖
+      <button id="closeChatbot">&times;</button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="bot-msg">Hi! I’m MEDiBot. I can help you verify device authenticity using blockchain.</div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" id="userInput" placeholder="Type your message..." />
+      <button id="sendBtn">➤</button>
+    </div>
+  </div>
+
+  <!-- 🌈 Theme + Chatbot Scripts -->
+  {% include 'theme_script.html' %}
+  <script type="module" src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+  <!-- ✅ Extra CSS for Verified/Error Cards -->
+  <style>
+    .verified-card {
+      border-left: 6px solid #2ecc71;
+      background: #e8f9ef;
+      animation: fadeIn 0.6s ease;
+    }
+    .error-card {
+      border-left: 6px solid #e74c3c;
+      background: #fdecea;
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</body>
+</html>
